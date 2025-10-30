@@ -1,0 +1,53 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        <!-- JQuery Library -->
+        <script src="https://code.jquery.com/jquery-3.7.1.js" 
+                integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" 
+                crossorigin="anonymous"></script>
+        <style>
+            body {
+                background-color: #C0C0C0;
+            }
+        </style>
+
+    </head>
+    <body>
+        <h1>Song Data Tool:</h1>
+        <form>
+            <select id="genreList">
+            </select>
+            <button type="button" id="filterBtn">Filter</button>
+        </form>
+        <div id="filteredSongs"></div>
+        <script>
+            let songListObj;
+             $.get("songs.json", function(data) {
+                songListObj = data;
+                const genreList = [];
+                songListObj["songs"].forEach((song) => {
+                    song["genres"].forEach((genre) => {
+                        if (!(genreList.includes(genre))) genreList.push(genre);
+                    })
+
+                });
+                
+                genreList.forEach((genre) => {
+                    $("#genreList").append("<option>" + genre + "</option>");
+                })
+            });
+
+            $("#filterBtn").on("click", function() {
+                const currGenre = $("#genreList").val();
+                // array of songs who's genre lists contain the selected genre
+                const filtrdSongList = songListObj["songs"].filter(song => song["genres"].includes(currGenre));
+                const titles = filtrdSongList.map((song) => song["title"]);
+                // clear prev. song results
+                $("#filteredSongs").empty();
+                $("#filteredSongs").append(titles.join(", "));
+            })
+
+            
+        </script>
+    </body>
+</html>

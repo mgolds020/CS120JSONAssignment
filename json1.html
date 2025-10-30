@@ -1,0 +1,79 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        <script> 
+            const songList = {
+                "songs": [
+                    {
+                        "title": "Anthropology",
+                        "artist": "Charlie Parker",
+                        "year": 1945,
+                        "genres": ["Jazz"]
+                    },
+                    {
+                        "title": "The Come Up",
+                        "artist": "Eddie 9V",
+                        "year": 2020,
+                        "genres": ["Blues", "Funk"]
+                    },
+                    {
+                        "title": "I Don't Need no Doctor",
+                        "artist": "John Mayer",
+                        "year": 2008,
+                        "genres": ["Blues", "Jazz", "Rock"]
+                    },
+                    {
+                        "title": "Dust in a Baggie",
+                        "artist": "Billy Strings",
+                        "year": 2016,
+                        "genres": ["Bluegrass"]
+                    },
+                    {
+                        "title": "Welcome to Paradise",
+                        "artist": "Green Day",
+                        "year": 1994,
+                        "genres": ["Punk", "Rock"]
+                    },
+                    {
+                        "title": "Always",
+                        "artist": "Rex Orange County",
+                        "year": 2019,
+                        "genres": ["Indie Pop"]
+                    },
+                    {
+                        "title": "Best Part",
+                        "artist": "Daniel Ceasar",
+                        "year": 2017,
+                        "genres": ["Soul", "R&B"]
+                    },
+                    {
+                        "title": "Rigamortus",
+                        "artist": "Kendrick Lamar",
+                        "year": 2011,
+                        "genres": ["Rap", "Jazz"]
+                    }
+                ]
+            }
+
+            const serializedList = JSON.stringify(songList);
+            window.onload = function() {
+                document.getElementById("displayDiv").textContent = serializedList;
+            }
+        </script>
+
+        <style>
+            body {
+                background-color: #C0C0C0;
+            }
+            #displayDiv {
+                width:100%;
+                height:100%;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>JSON Text Display:</h1>
+        <div id="displayDiv"></div>
+        
+    </body>
+</html>
